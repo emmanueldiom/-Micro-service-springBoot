@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  POM "agrégateur" : il ne sert qu'à regrouper les 4 microservices pour
+  pouvoir les ouvrir ensemble dans IntelliJ et les compiler en une commande
+  (./mvnw clean package). Chaque module reste un projet Spring Boot autonome.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>micro-service-springboot</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>micro-service-springboot</name>
+    <description>Architecture microservices Spring Boot / Spring Cloud</description>
+
+    <modules>
+        <module>eureka-server</module>
+        <module>config-server</module>
+        <module>product-service</module>
+        <module>api-gateway</module>
+    </modules>
+</project>

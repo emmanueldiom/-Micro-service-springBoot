@@ -1,0 +1,15 @@
+# Serveur d'authentification Keycloak (OAuth2 / JWT) pour l'api-gateway.
+# Lancement : docker compose up -d
+# Console d'administration : http://localhost:8080  (admin / admin)
+# Le realm "myrealm" (client + utilisateur de test) est importe automatiquement.
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./keycloak/myrealm-realm.json:/opt/keycloak/data/import/myrealm-realm.json:ro

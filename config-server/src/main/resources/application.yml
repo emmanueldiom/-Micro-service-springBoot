@@ -1,0 +1,19 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  # Stockage des configurations : fichiers locaux (profil "native").
+  # Les fichiers sont dans src/main/resources/config-repo/<nom-du-service>.properties
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: classpath:/config-repo
+        # Variante Git du cours : retirer "native" ci-dessus et decommenter :
+        # git:
+        #   uri: https://github.com/votre-repo/config
+        #   default-label: main

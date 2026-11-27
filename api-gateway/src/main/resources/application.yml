@@ -1,0 +1,47 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      # Depuis Spring Cloud 2025, les proprietes de la gateway sont sous
+      # "spring.cloud.gateway.server.webflux" (et non plus "spring.cloud.gateway").
+      server:
+        webflux:
+          # Routage : /products/** -> product-service
+          # "lb://" = adresse resolue via Eureka + equilibrage de charge entre instances
+          # (le cours utilisait des adresses fixes : uri: http://localhost:8081/)
+          routes:
+            - id: product-service
+              uri: lb://product-service
+              predicates:
+                - Path=/products/**
+          # Creation automatique d'une route par service enregistre dans Eureka
+          # ex : http://localhost:9090/product-service/products
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+  # Validation des jetons JWT emis par Keycloak (realm "myrealm")
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/myrealm
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  # Liste des routes (lecture seule) : http://localhost:9090/actuator/gateway/routes
+  endpoint:
+    gateway:
+      access: read-only
